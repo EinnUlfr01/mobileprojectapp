@@ -43,13 +43,11 @@ API chặn theo vai trò (`[Authorize(Roles = ...)]`), app chỉ hiện các nú
 ### Chuyển khoản QR (thanh toán thật)
 
 - Đặt hàng chọn "Chuyển khoản QR": app hiện mã VietQR có sẵn số tiền và nội dung (= mã đơn). Quét bằng app ngân hàng hoặc MoMo, tiền vào thẳng tài khoản cửa hàng.
-- Cấu hình tài khoản nhận tiền trong `appsettings.Local.json` (không đưa lên GitHub):
-  ```json
-  "BankQr": { "BankId": "970436", "BankName": "Vietcombank", "AccountNo": "SO_TAI_KHOAN", "AccountName": "TEN KHONG DAU", "ExpireMinutes": 15, "SePayApiToken": "" }
-  ```
+- Tài khoản nhận tiền đã cấu hình sẵn trong mục `BankQr` của `appsettings.json`, pull về chạy API là có lựa chọn "Chuyển khoản QR".
+  Muốn đổi tài khoản thì sửa mục này (hoặc ghi đè trong `appsettings.Local.json`).
 - Xác nhận đã nhận tiền:
   - Thủ công: quản trị sàn hoặc chủ quán vào Quản lý đơn hàng, bấm đơn, chọn "Xác nhận đã nhận tiền".
-  - Tự động: đăng ký https://sepay.vn, liên kết tài khoản ngân hàng, tạo API token rồi điền vào `SePayApiToken`. API tự kiểm tra giao dịch mỗi khi app hỏi trạng thái (không cần địa chỉ public).
+  - Tự động: đăng ký https://sepay.vn, liên kết tài khoản ngân hàng, tạo API token rồi điền vào `SePayApiToken` trong `appsettings.Local.json` (token là bí mật, không đưa lên GitHub). API tự kiểm tra giao dịch mỗi khi app hỏi trạng thái (không cần địa chỉ public).
 
 ### Ảnh món
 
@@ -126,4 +124,4 @@ ChiTietDonHang, DanhGia, HoiThoai, TinNhan (chat), ThongBao, MaGiamGia, YeuThich
 
 Khách vãng lai dùng chung activity với user, code kiểm tra `Session.isLoggedIn` để đổi giao diện: giỏ hàng lưu trên máy, đặt hàng chỉ cần tên + SĐT + địa chỉ + phương thức thanh toán, không được đánh giá và xem lịch sử đơn.
 
-Thanh toán MoMo/ZaloPay/VNPay là giả lập (bấm "Thanh toán" là đơn được đánh dấu đã trả).
+Thanh toán: tiền mặt, VNPay (sandbox, chưa cấu hình thì dùng trang giả lập) và chuyển khoản VietQR (quét bằng app ngân hàng hoặc MoMo, tiền vào tài khoản thật).
